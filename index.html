@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Music Frequency Converter</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; }
+    label { display: block; margin: 10px 0 5px; }
+    input { width: 100%; max-width: 200px; }
+    #share { margin-top: 10px; }
+  </style>
+  <script>
+    function convert() {
+      const freq = parseFloat(document.getElementById('frequency').value);
+      const standard = parseFloat(document.getElementById('standard').value);
+      const target = parseFloat(document.getElementById('target').value);
+      if (isNaN(freq) || isNaN(standard) || isNaN(target)) {
+        alert('Please enter valid numbers.');
+        return;
+      }
+      const result = freq * target / standard;
+      document.getElementById('result').textContent = result.toFixed(2) + ' Hz';
+      const shareText = `Converted frequency: ${result.toFixed(2)} Hz`;
+      const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent(shareText)}`;
+      const shareLink = document.getElementById('share');
+      shareLink.href = shareUrl;
+      shareLink.style.display = 'inline-block';
+    }
+  </script>
+</head>
+<body>
+  <h1>Music Frequency Converter</h1>
+  <label>Frequency to convert (Hz):
+    <input id="frequency" type="number" value="440" />
+  </label>
+  <label>Standard base frequency (Hz):
+    <input id="standard" type="number" value="440" />
+  </label>
+  <label>Target base frequency (Hz):
+    <input id="target" type="number" value="432" />
+  </label>
+  <button onclick="convert()">Convert</button>
+  <p id="result"></p>
+  <a id="share" href="#" target="_blank" style="display:none;">Share on Telegram</a>
+</body>
+</html>
